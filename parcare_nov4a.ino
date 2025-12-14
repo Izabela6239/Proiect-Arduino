@@ -54,6 +54,7 @@ void setup() {
 
   poarta.attach(pinServo);
   poarta.write(90);
+  poarta.detach();
 
   pinMode(pinButon, INPUT_PULLUP);
   pinMode(pinSelect, INPUT_PULLUP);
@@ -309,11 +310,14 @@ void loop() {
     if(locuri_libere == 0) {
       Serial.println("ATENTIE: Parcarea este plina! Nu se poate deschide poarta!");
     } else {
+      poarta.attach(pinServo);
       Serial.println("Deschid poarta manual...");
       poarta.write(180);
       delay(1000);
       poarta.write(90);
+      delay(500);
       Serial.println("Poarta inchisa");
+      poarta.detach();
     }
   }
 
